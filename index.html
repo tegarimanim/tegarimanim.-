@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Linktree 💗</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100vh; font-family:Arial,sans-serif; color:white;
+  display:flex; justify-content:center; align-items:center; overflow-x:hidden;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  background-size:400% 400%; animation:bg 10s ease infinite;
+}
+@keyframes bg { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.container {
+  width:90%; max-width:380px; text-align:center; padding:30px 20px; margin:25px 0;
+  border-radius:25px; background: rgba(255,255,255,0.2); backdrop-filter: blur(12px);
+  box-shadow:0 8px 30px rgba(0,0,0,0.15); animation:muncul 1.2s ease;
+}
+@keyframes muncul { from{opacity:0; transform:translateY(35px)} to{opacity:1; transform:translateY(0)} }
+
+/* LOPE GEDE PENGGANTI PROFIL */
+.lope-gede {
+  font-size:70px; margin-bottom:10px;
+  display:inline-block;
+  animation:degup 1s ease infinite;
+  filter: drop-shadow(0 0 15px #ff4f9a);
+}
+@keyframes degup { 0%,100%{transform:scale(1)} 50%{transform:scale(1.25)} }
+
+h2 { margin-bottom:8px; }
+.bio { font-size:14px; margin-bottom:22px; min-height:20px; }
+.link {
+  display:block; text-decoration:none; color:#d94d83; background:white;
+  padding:14px; margin:13px 0; border-radius:30px; font-weight:bold;
+  transition:.3s; box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.link:hover { transform:scale(1.06); background:#ffe5f0; }
+.music {
+  margin-top:15px; padding:12px 22px; border:none; border-radius:30px;
+  background:#ff4f9a; color:white; font-weight:bold; cursor:pointer;
+}
+footer { margin-top:22px; font-size:12px; }
+.heart { position:fixed; top:-20px; pointer-events:none; animation:jatuh linear forwards; z-index:5; }
+@keyframes jatuh { to{ transform:translateY(110vh) rotate(360deg); opacity:0; } }
+#pilihLagu { display:none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- PROFIL DIHAPUS, GANTI LOPE GEDE -->
+  <div class="lope-gede">💗</div>
+
+  <h2>tegarimanim 💗</h2>
+  <p class="bio" id="typing"></p>
+
+  <a class="link" href="https://www.instagram.com/tegar_imanimxc/" target="_blank">💗 Instagram</a>
+  <a class="link" href="https://www.tiktok.com/@tegarimanim_" target="_blank">💗 TikTok</a>
+  <a class="link" href="https://wa.me/6285165713107" target="_blank">💗 WhatsApp</a>
+
+  <button class="music" id="musicBtn">💗 PLAY MUSIC</button>
+  <input type="file" id="pilihLagu" accept="audio/*,video/*">
+  <audio id="audio" loop></audio>
+
+  <footer>Made with 💗 by tegarimanim</footer>
+</div>
+<script>
+const tulisan = "Welcome to my little world 💗 love u all ✨";
+let i = 0;
+function mengetik(){ if(i < tulisan.length){ document.getElementById("typing").innerHTML += tulisan.charAt(i); i++; setTimeout(mengetik, 90); } }
+mengetik();
+const audio = document.getElementById("audio");
+const btn = document.getElementById("musicBtn");
+const input = document.getElementById("pilihLagu");
+let udahPilih = false;
+btn.onclick = () => {
+  if(!udahPilih){ input.click(); return; }
+  if(audio.paused){ audio.play(); btn.innerHTML = "💔 PAUSE MUSIC"; }
+  else { audio.pause(); btn.innerHTML = "💗 PLAY MUSIC"; }
+};
+input.onchange = () => {
+  const file = input.files[0];
+  if(!file) return;
+  udahPilih = true;
+  audio.src = URL.createObjectURL(file);
+  audio.play();
+  btn.innerHTML = "💔 PAUSE MUSIC";
+};
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["💗","💕","✨","💖","❤️","💘"][Math.floor(Math.random()*6)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  heart.style.animationDuration = (3 + Math.random()*4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 400);
+</script>
+</body>
+</html>
